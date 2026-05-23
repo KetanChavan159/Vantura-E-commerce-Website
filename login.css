@@ -1,0 +1,162 @@
+:root {
+    --primary-color: #4800ff; 
+    --primary-hover: #3700cc;
+    --brand-red: #e11d48; 
+    --bg-white: #ffffff; /* New white background variable */
+    --text-main: #000000;
+    --text-muted: #64748b;
+    --input-bg: #f8fafc;
+    --border-color: #e2e8f0;
+    /* Adjusted shadow for white background visibility */
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-white); /* Changed to pure white */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    padding: 3rem;
+    border-radius: 2rem;
+    /* Added a light border so it's visible on the white background */
+    border: 1px solid var(--border-color); 
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.login-form h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--brand-red); /* Kept your Red color */
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.04em;
+    text-align: center;
+}
+
+.login-form p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    font-size: 1rem;
+    border: 1.5px solid var(--border-color);
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+    background-color: var(--input-bg);
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(72, 0, 255, 0.1);
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    font-size: 0.875rem;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.remember-me input {
+    accent-color: var(--primary-color);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.forgot-pass {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: #000000;
+    color: white;
+    border: none;
+    border-radius: 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(72, 0, 255, 0.2);
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.register-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 2.5rem 1.5rem;
+        border: none; /* Mobile looks cleaner without the border */
+        box-shadow: none; /* Optional: remove shadow on mobile for a flat look */
+    }
+}

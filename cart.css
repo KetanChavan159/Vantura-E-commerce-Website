@@ -1,0 +1,112 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Container for all items */
+#cart-items-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Individual Item Row */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    background-color: #fff;
+    transition: transform 0.2s ease;
+}
+
+.cart-item:hover {
+    background-color: #fcfcfc;
+}
+
+/* Product Image */
+.cart-item img {
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #f0f0f0;
+}
+
+/* Text Details */
+.item-details {
+    flex-grow: 1; /* Pushes the remove button to the right */
+}
+
+.item-details h4 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.item-details p {
+    margin: 2px 0;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Remove Button - Matching your site style */
+.cart-item button {
+    background-color: transparent;
+    color: #d93025; /* Red for deletion */
+    border: 1px solid #dadce0;
+    padding: 8px 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.cart-item button:hover {
+    background-color: #fce8e6; /* Light red hover */
+    border-color: #f19f97;
+}
+
+/* Payment Button Container */
+.payment-btn-container {
+    text-align: center;
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
+
+/* Payment Button */
+#payNowBtn {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(37, 117, 252, 0.3);
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+/* Hover Effect */
+#payNowBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(37, 117, 252, 0.4);
+}
+
+/* Click Effect */
+#payNowBtn:active {
+    transform: scale(0.97);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    #payNowBtn {
+        width: 90%;
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+}

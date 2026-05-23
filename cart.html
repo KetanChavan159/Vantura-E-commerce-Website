@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="pay">
+    <script src="cartdisplay.js" defer></script>
+    <script src="cart.js"></script>
+</head>
+
+<body>
+    <div id="cart-items-container"></div>
+    <div id="cart-total"></div>
+
+    <!-- Pay Now Button -->
+    <div style="text-align:center; margin-top:20px;">
+        <button id="payNowBtn">Proceed to Payment</button>
+    </div>
+
+    <script>
+        document.getElementById("payNowBtn").addEventListener("click", function () {
+            window.location.href = "payment.html";
+        });
+    </script>
+</body>
+</html>

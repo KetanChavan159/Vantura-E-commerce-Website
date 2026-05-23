@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="customize.css">
+  <title>Vantura Customizer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #eaeaea;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .toolbar {
+      background: #ffffff;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .spacer { flex: 1; }
+
+    canvas {
+      flex: 1;
+      background: #fff;
+      cursor: crosshair;
+    }
+
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: white;
+      cursor: pointer;
+    }
+
+    input[type="file"] {
+      padding: 5px;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      border-radius: 5px;
+      top: 35px;
+      right: 0;
+    }
+
+    .dropdown-content div {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<div class="toolbar">
+  <input type="file" id="uploadImage" accept="image/*">
+
+  <input type="color" id="colorPicker" value="#000000">
+  <input type="range" id="brushSize" min="1" max="50" value="5">
+
+  <button id="eraser">Eraser</button>
+  <button id="clear">Clear</button>
+  <button id="save">Save</button>
+  <button id="undo">Undo</button>
+
+  <div class="dropdown">
+    <button id="printBtn">Choose Print Side</button>
+    <div class="dropdown-content">
+      <div onclick="selectPrint('Front Side')">Front Side</div>
+      <div onclick="selectPrint('Back Side')">Back Side</div>
+      <div onclick="selectPrint('Both Sides')">Both Sides</div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <button id="submit">Submit Design</button>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+const uploadInput = document.getElementById('uploadImage');
+const colorPicker = document.getElementById('colorPicker');
+const brushSize = document.getElementById('brushSize');
+const eraserBtn = document.getElementById('eraser');
+const clearBtn = document.getElementById('clear');
+const saveBtn = document.getElementById('save');
+const undoBtn = document.getElementById('undo');
+const submitBtn = document.getElementById('submit');
+const printBtn = document.getElementById('printBtn');
+
+let drawing = false;
+let erasing = false;
+let history = [];
+let selectedPrintOption = 'Front Side';
+
+function resizeCanvas() {
+  const img = ctx.getImageData(0,0,canvas.width,canvas.height);
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight - document.querySelector('.toolbar').offsetHeight;
+  ctx.putImageData(img,0,0);
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+canvas.addEventListener('mousedown', (e)=>{
+  history.push(ctx.getImageData(0,0,canvas.width,canvas.height));
+  drawing = true;
+  draw(e);
+});
+
+canvas.addEventListener('mouseup', ()=>{
+  drawing = false;
+  ctx.beginPath();
+});
+
+canvas.addEventListener('mousemove', draw);
+
+function draw(e){
+  if(!drawing) return;
+
+  ctx.lineWidth = brushSize.value;
+  ctx.lineCap = 'round';
+
+  ctx.globalCompositeOperation = erasing ? 'destination-out' : 'source-over';
+  ctx.strokeStyle = erasing ? 'rgba(0,0,0,1)' : colorPicker.value;
+
+  ctx.lineTo(e.clientX, e.clientY - document.querySelector('.toolbar').offsetHeight);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(e.clientX, e.clientY - document.querySelector('.toolbar').offsetHeight);
+}
+
+// Upload Image
+uploadInput.addEventListener('change', (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+
+  const img = new Image();
+  img.onload = ()=>{
+    ctx.drawImage(img, 50, 50, 300, 300);
+  };
+  img.src = URL.createObjectURL(file);
+});
+
+eraserBtn.onclick = ()=>{
+  erasing = !erasing;
+};
+
+clearBtn.onclick = ()=>{
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+};
+
+undoBtn.onclick = ()=>{
+  if(history.length>0){
+    ctx.putImageData(history.pop(),0,0);
+  }
+};
+
+saveBtn.onclick = ()=>{
+  const link = document.createElement('a');
+  link.download = 'design.png';
+  link.href = canvas.toDataURL();
+  link.click();
+};
+
+submitBtn.onclick = ()=>{
+  alert(`Your design has been submitted successfully on ${selectedPrintOption}!`);
+};
+
+function selectPrint(option){
+  selectedPrintOption = option;
+  printBtn.textContent = option;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,468 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  padding-bottom: 40px;
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #ebebeb;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  color: #ff1100; /* Vantura Red */
+  transition: all 0.3s ease;
+}
+
+.logo:hover {
+  opacity: 0.8;
+  transform: scale(1.02);
+}
+
+.nav-middle {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  max-width: 720px;
+  margin: 0 20px;
+}
+
+.search-container {
+  display: flex;
+  width: 100%;
+  background: #f1f3f4;
+  border-radius: 24px;
+  padding: 2px 8px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.search-container:focus-within {
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+}
+
+.search-container input {
+  width: 100%;
+  padding: 10px 15px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 16px;
+  color: #3c4043;
+}
+
+.search-container button {
+  background: transparent;
+  border: none;
+  padding: 0 15px;
+  color: #5f6368;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Button Styling */
+.customize-btn, .login-btn {
+  background-color: transparent;
+  color: #5f6368;
+  border: 1px solid #dadce0;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.customize-btn:hover, .login-btn:hover {
+  background-color: #f8f9fa;
+  color: #1a73e8;
+  border-color: #d2e3fc;
+  box-shadow: 0 1px 2px rgba(60,64,67,0.3);
+}
+
+.cart-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.cart-link:hover {
+  background-color: #f1f3f4;
+  color: #1a73e8;
+  border-color: #d2e3fc;
+  box-shadow: 0 1px 2px rgba(60,64,67,0.3);
+}
+
+/* --- Product Grid --- */
+.product-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.product-card {
+  background: #fff;
+  flex: 0 1 calc(25% - 20px);
+  min-width: 280px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 20px;
+  flex-grow: 1;
+}
+
+.product-info h3 {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #27ae60;
+  margin-bottom: 15px;
+}
+
+/* --- Options & Sizes --- */
+.size-selector {
+  margin-bottom: 20px;
+}
+
+.size-selector p {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  color: #555;
+  font-weight: bold;
+}
+
+.size-options {
+  display: flex;
+  gap: 8px;
+}
+
+.size-options input[type="radio"] {
+  display: none;
+}
+
+.size-options label {
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.size-options input[type="radio"]:checked + label {
+  border: 2px solid #1a73e8;
+  background-color: #e8f0fe;
+  color: #1a73e8;
+}
+
+.option-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.option-group label {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.option-group select, .option-group input {
+  padding: 5px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 60%;
+}
+
+/* Buy Button */
+.buy-btn {
+  background-color: #ff4757;
+  color: white;
+  border: none;
+  padding: 15px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s;
+  width: 100%;
+}
+
+.buy-btn:hover {
+  background-color: #ff6b81;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1100px) {
+  .product-card { flex: 0 1 calc(50% - 20px); }
+}
+
+@media (max-width: 650px) {
+  .product-card { flex: 0 1 100%; }
+  .navbar { height: auto; flex-direction: column; padding: 15px; gap: 10px; }
+}
+
+.tag-container {
+  display: flex;
+  flex-wrap: wrap; /* Allows tags to wrap to the next line on mobile */
+  gap: 12px;
+  padding: 20px;
+  justify-content: center; /* Centers the tags */
+  font-family: 'Inter', sans-serif;
+}
+
+.tag {
+  text-decoration: none;
+  color: #333;
+  background-color: #f0f0f0;
+  padding: 8px 20px;
+  border-radius: 50px; /* Makes the pill shape */
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.tag:hover {
+  background-color: #e0e0e0;
+  border-color: #333;
+  transform: translateY(-2px);
+}
+
+/* Style for the selected/active category */
+.tag.active {
+  background-color: #000; /* Black background */
+  color: #fff;            /* White text */
+  border-color: #000;
+}
+
+/* For mobile devices: allows horizontal scrolling instead of wrapping if preferred */
+@media (max-width: 600px) {
+  .tag-container {
+    justify-content: flex-start;
+    overflow-x: auto;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 10px;
+  }
+  
+  /* Hide scrollbar for a cleaner look on mobile */
+  .tag-container::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Centering Container */
+.center-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0; /* Adjust vertical spacing here */
+}
+
+/* The Button - Using your exact styling */
+.loading-btn {
+    background-color: transparent;
+    color: #5f6368;
+    border: 1px solid #dadce0;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    
+    /* Layout for spinner */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 140px; /* Ensures button doesn't shrink when text disappears */
+    height: 42px;    /* Matches your 10px padding height */
+}
+
+.loading-btn:hover {
+    background-color: #f8f9fa;
+    color: #1a73e8;
+    border-color: #d2e3fc;
+    box-shadow: 0 1px 2px rgba(60,64,67,0.3);
+}
+
+/* Spinner - Colored to match your blue hover state */
+.spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(26, 115, 232, 0.2); /* Light version of your blue */
+    border-radius: 50%;
+    border-top-color: #1a73e8; /* Your specific blue */
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Loading States */
+.loading-btn.is-loading {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+    border-color: #d2e3fc;
+}
+
+.loading-btn.is-loading .btn-text {
+    display: none;
+}
+
+.loading-btn.is-loading .spinner {
+    display: block;
+}
+.loading-btn {
+  /* 1. Add this to make height include padding */
+  box-sizing: border-box; 
+  
+  /* 2. Set your specific height */
+  height: 50px; 
+  width: 150px; /* Optional: set a width too */
+
+  /* Your existing styles */
+  background-color: transparent;
+  color: #5f6368;
+  border: 1px solid #dadce0;
+  
+  /* 3. Change vertical padding to 0 if you use a fixed height */
+  padding: 0 24px; 
+  
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  /* Centering the text/spinner inside the fixed height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 1. The Container */
+.dropdown {
+    position: relative; /* Keeps the menu anchored to the button */
+    display: inline-block;
+}
+
+/* 2. The Button (Style it like your other tags) */
+.dropdown-btn {
+    background-color: #f1f1f1; /* Match your website's tag color */
+    color: #333;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 20px; /* Rounded pill shape */
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* 3. The Hidden Menu */
+.dropdown-content {
+    display: none; /* Hidden by default */
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1); /* Soft shadow for depth */
+    z-index: 100; /* Ensure it stays on top of product cards */
+    border-radius: 12px;
+    overflow: hidden; /* Clips corners of links to match radius */
+    margin-top: 8px; /* Gap between button and menu */
+}
+
+/* 4. Links Inside the Menu */
+.dropdown-content a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+/* 5. Hover Effects */
+.dropdown:hover .dropdown-content {
+    display: block; /* Shows menu when hovering container */
+}
+
+.dropdown-content a:hover {
+    background-color: #f8f8f8; /* Light gray on hover */
+    color: #000;
+}
+
+.dropdown-btn:hover {
+    background-color: #e0e0e0;
+}
+
+hr {
+    border: 0;             /* Remove the default border */
+    height: 1px;           /* Set the thickness */
+    background: #333;      /* Set the color */
+    width: 100%;            /* Set the horizontal length */
+    margin: 20px auto;     /* Add space above/below and center it */
+}

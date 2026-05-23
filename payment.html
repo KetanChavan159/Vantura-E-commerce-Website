@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vantura Payment</title>
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+  <div class="payment-container">
+    <div class="payment-box">
+      <h2>Vantura Payment</h2>
+      <p class="subtitle">Choose your preferred payment method</p>
+
+      <!-- Payment Method Tabs -->
+      <div class="payment-methods">
+        <button class="method-btn active" onclick="showSection('upi')">UPI</button>
+        <button class="method-btn" onclick="showSection('card')">Card</button>
+        <button class="method-btn" onclick="showSection('wallet')">Wallet</button>
+        <button class="method-btn" onclick="showSection('cod')">COD</button>
+      </div>
+
+      <!-- UPI Section -->
+      <div class="payment-section active-section" id="upi">
+        <h3>Pay via UPI</h3>
+        <input type="text" placeholder="Enter UPI ID (example@upi)" />
+        <button class="pay-action-btn" onclick="payNow('UPI Payment Successful!')">Pay with UPI</button>
+      </div>
+
+      <!-- Card Section -->
+      <div class="payment-section" id="card">
+        <h3>Pay with Card</h3>
+        <input type="text" placeholder="Card Holder Name" />
+        <input type="text" placeholder="Card Number" />
+        <input type="text" placeholder="Expiry Date (MM/YY)" />
+        <input type="password" placeholder="CVV" />
+        <button class="pay-action-btn" onclick="payNow('Card Payment Successful!')">Pay with Card</button>
+      </div>
+
+      <!-- Wallet Section -->
+      <div class="payment-section" id="wallet">
+        <h3>Pay using Wallet / App</h3>
+        <div class="wallet-buttons">
+          <button class="wallet-btn gpay" onclick="payNow('Google Pay Payment Successful!')">Google Pay</button>
+          <button class="wallet-btn phonepe" onclick="payNow('PhonePe Payment Successful!')">PhonePe</button>
+          <button class="wallet-btn paytm" onclick="payNow('Paytm Payment Successful!')">Paytm</button>
+        </div>
+      </div>
+
+      <!-- COD Section -->
+      <div class="payment-section" id="cod">
+        <h3>Cash on Delivery</h3>
+        <p class="cod-text">Pay when your order is delivered to your address.</p>
+        <button class="pay-action-btn cod-btn" onclick="payNow('Order placed with Cash on Delivery!')">Place Order (COD)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showSection(sectionId) {
+      const sections = document.querySelectorAll(".payment-section");
+      const buttons = document.querySelectorAll(".method-btn");
+
+      sections.forEach(section => {
+        section.classList.remove("active-section");
+      });
+
+      buttons.forEach(button => {
+        button.classList.remove("active");
+      });
+
+      document.getElementById(sectionId).classList.add("active-section");
+      event.target.classList.add("active");
+    }
+
+    function payNow(message) {
+      alert(message);
+      // Optional: redirect after payment success
+      // window.location.href = "success.html";
+    }
+  </script>
+
+</body>
+</html>
